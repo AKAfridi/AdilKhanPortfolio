@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad Adil — Flutter Developer</title>
+<meta name="description" content="Muhammad Adil — Flutter developer from Peshawar, Pakistan. Shipped apps with over 1 million downloads on the Play Store.">
+<meta property="og:title" content="Muhammad Adil — Flutter Developer">
+<meta property="og:description" content="Flutter developer. Apps with 1M+ downloads on the Play Store.">
+<meta property="og:type" content="profile">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23081226'/><rect x='8' y='8' width='84' height='84' fill='%23E63946'/><text x='50' y='73' font-size='58' font-family='system-ui' font-weight='900' fill='%23FFC300' text-anchor='middle'>A</text></svg>">
+
+<style>
+/* ══════════════════════════════════════════════════════
+   BAUHAUS / SWISS — navy · red · yellow
+   ══════════════════════════════════════════════════════ */
+:root{
+  --navy:#081226;          /* page */
+  --navy-2:#0D1B38;        /* panel */
+  --navy-3:#14264C;        /* raised */
+  --red:#E63946;
+  --red-2:#FF5A66;
+  --yellow:#FFC300;
+  --yellow-2:#FFD84D;
+  --blue:#2D7DD2;
+  --blue-2:#6FB1F5;
+  --green:#06D6A0;
+  --green-2:#5CEBC0;
+  --purple:#9B5DE5;
+  --orange:#FF7B24;
+  --paper:#F2F6FC;         /* main text */
+  --dim:#9DB0D0;
+  --faint:#5F739B;
+  --bd:rgba(242,246,252,.16);       /* structural border */
+  --bd-soft:rgba(242,246,252,.08);
+  --maxw:1200px;
+  --sans:-apple-system,BlinkMacSystemFont,'Helvetica Neue','Segoe UI',Inter,Roboto,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:86px;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--navy);color:var(--paper);line-height:1.68;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--yellow);color:var(--navy)}
+
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 28px}
+
+/* ── type helpers ── */
+.k{font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--faint)}
+.disp{font-weight:900;letter-spacing:-.04em;line-height:.96;text-transform:uppercase}
+
+/* ══════════════════════════════════════════════════════
+   NAV — flat bar, hard border
+   ══════════════════════════════════════════════════════ */
+header{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--navy);
+  border-bottom:2px solid var(--bd)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;font-size:.92rem}
+.bmark{width:34px;height:34px;display:grid;place-items:center;flex-shrink:0;
+  background:var(--red);color:var(--yellow);font-weight:900;font-size:1.05rem}
+.nlinks{display:flex;align-items:center;gap:2px}
+.nlinks a{padding:8px 14px;font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--dim);border:2px solid transparent;transition:.2s}
+.nlinks a:hover{color:var(--paper);border-color:var(--bd)}
+.nlinks a.active{color:var(--navy);background:var(--yellow);border-color:var(--yellow)}
+.navbtn{display:none;background:none;border:2px solid var(--bd);cursor:pointer;color:var(--paper);padding:8px;line-height:0}
+@media(max-width:900px){
+  .navbtn{display:block}
+  .nlinks{position:absolute;top:70px;left:0;right:0;display:none;flex-direction:column;align-items:stretch;
+    background:var(--navy);border-bottom:2px solid var(--bd);padding:10px 28px 18px}
+  .nlinks.open{display:flex}
+  .nlinks a{padding:13px 10px;border:none;border-bottom:1px solid var(--bd-soft)}
+  .nlinks a.active{background:none;color:var(--yellow)}
+}
+
+/* ══════════════════════════════════════════════════════
+   HERO
+   ══════════════════════════════════════════════════════ */
+#hero{padding:150px 0 0;position:relative;overflow:hidden}
+
+/* geometric deco */
+.geo{position:absolute;pointer-events:none}
+.geo.circle{width:340px;height:340px;border-radius:50%;border:2px solid var(--bd);top:110px;right:-90px}
+.geo.circle::after{content:'';position:absolute;inset:56px;border-radius:50%;border:2px solid var(--bd-soft)}
+.geo.sq-y{width:20px;height:20px;background:var(--yellow);top:180px;right:330px}
+.geo.sq-r{width:20px;height:20px;background:var(--red);top:210px;right:300px}
+.geo.sq-b{width:20px;height:20px;background:var(--blue);top:240px;right:270px}
+.geo.sq-g{width:20px;height:20px;background:var(--green);top:270px;right:240px}
+@media(max-width:760px){.geo{display:none}}
+
+.eyebrow-row{display:flex;align-items:center;gap:16px;margin-bottom:30px}
+.eyebrow-row .bar{width:52px;height:4px;background:var(--red)}
+.avail{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:.72rem;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--yellow)}
+.dot{width:8px;height:8px;background:var(--yellow);animation:blink 1.6s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
+
+h1.hero-name{font-size:clamp(3rem,10.5vw,7.2rem);margin-bottom:8px}
+h1.hero-name .l1{display:block;color:var(--paper)}
+h1.hero-name .l2{display:inline-block;background:var(--yellow);color:var(--navy);
+  padding:0 .16em;box-shadow:.14em .14em 0 var(--red)}
+
+.hero-sub{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin:34px 0 22px}
+.hero-role{font-family:var(--mono);font-size:.95rem;letter-spacing:.1em;text-transform:uppercase;color:var(--red-2)}
+.hero-loc{font-family:var(--mono);font-size:.78rem;letter-spacing:.1em;color:var(--faint)}
+
+.lede{font-size:1.12rem;color:var(--dim);max-width:640px;margin-bottom:40px}
+.lede b{color:var(--paper);font-weight:700}
+.lede .y{color:var(--yellow);font-weight:700}
+
+.cta{display:flex;gap:0;flex-wrap:wrap;margin-bottom:74px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 30px;
+  font-family:var(--mono);font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  border:2px solid var(--paper);cursor:pointer;transition:.2s;margin-right:14px;margin-bottom:12px}
+.btn-r{background:var(--red);border-color:var(--red);color:#fff}
+.btn-r:hover{background:var(--yellow);border-color:var(--yellow);color:var(--navy)}
+.btn-o{background:transparent;color:var(--paper)}
+.btn-o:hover{background:var(--paper);color:var(--navy)}
+
+/* Mondrian stat band */
+.mond{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;border:2px solid var(--bd)}
+@media(max-width:860px){.mond{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.mond{grid-template-columns:1fr}}
+.mcell{padding:30px 26px;border-right:2px solid var(--bd);border-bottom:0}
+.mcell:last-child{border-right:0}
+@media(max-width:860px){.mcell{border-bottom:2px solid var(--bd)}.mcell:nth-child(n+3){border-bottom:0}
+  .mcell:nth-child(2n){border-right:0}}
+@media(max-width:480px){.mcell{border-right:0;border-bottom:2px solid var(--bd)}.mcell:last-child{border-bottom:0}}
+.mcell .num{font-size:2.9rem;font-weight:900;letter-spacing:-.04em;line-height:1;margin-bottom:8px}
+.mcell .cap{font-family:var(--mono);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase}
+.mcell.red{background:var(--red)}
+.mcell.red .num{color:#fff}
+.mcell.red .cap{color:rgba(255,255,255,.85)}
+.mcell.red .note{color:rgba(255,255,255,.75);font-size:.85rem;margin-top:10px}
+.mcell.yellow{background:var(--yellow)}
+.mcell.yellow .num{color:var(--navy)}
+.mcell.yellow .cap{color:rgba(8,18,38,.75)}
+.mcell.plain .num{color:var(--paper)}
+.mcell.plain .cap{color:var(--faint)}
+.mcell.blue{background:var(--blue)}
+.mcell.blue .num{color:#fff}
+.mcell.blue .cap{color:rgba(255,255,255,.85)}
+.mcell.green{background:var(--green)}
+.mcell.green .num{color:var(--navy)}
+.mcell.green .cap{color:rgba(8,18,38,.72)}
+
+/* ══════════════════════════════════════════════════════
+   TICKER
+   ══════════════════════════════════════════════════════ */
+.ticker{border-top:2px solid var(--bd);border-bottom:2px solid var(--bd);margin-top:86px;
+  padding:16px 0;overflow:hidden;background:var(--navy-2)}
+.tk{display:flex;width:max-content;animation:tk 30s linear infinite}
+.ticker:hover .tk{animation-play-state:paused}
+@keyframes tk{to{transform:translateX(-50%)}}
+.tk span{font-family:var(--mono);font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--dim);padding:0 28px;white-space:nowrap;display:flex;align-items:center;gap:56px}
+.tk span::after{content:'●';font-size:.55rem;color:var(--red);margin-left:56px}
+.tk span:nth-child(even)::after{color:var(--yellow)}
+.tk span:nth-child(3n)::after{color:var(--blue-2)}
+.tk span:nth-child(4n)::after{color:var(--green)}
+
+/* ══════════════════════════════════════════════════════
+   SECTIONS
+   ══════════════════════════════════════════════════════ */
+section{padding:100px 0}
+@media(max-width:640px){section{padding:70px 0}}
+
+.shead{display:flex;align-items:flex-end;gap:20px;margin-bottom:16px;flex-wrap:wrap}
+.shead .num{font-family:var(--mono);font-size:.78rem;font-weight:700;letter-spacing:.1em;
+  color:var(--navy);background:var(--yellow);padding:5px 11px}
+#experience .shead .num{background:var(--red);color:#fff}
+#work .shead .num{background:var(--blue);color:#fff}
+#skills .shead .num{background:var(--green);color:var(--navy)}
+#education .shead .num{background:var(--purple);color:#fff}
+.shead h2{font-size:clamp(1.9rem,4.6vw,3rem);font-weight:900;letter-spacing:-.035em;
+  text-transform:uppercase;line-height:1}
+.shead .rule{flex:1;height:2px;background:var(--bd);margin-bottom:12px;min-width:60px}
+.sub{color:var(--dim);max-width:640px;margin-bottom:48px}
+
+/* ══════════════════════════════════════════════════════
+   ABOUT
+   ══════════════════════════════════════════════════════ */
+.about{display:grid;grid-template-columns:1.5fr .9fr;gap:0;border:2px solid var(--bd)}
+@media(max-width:900px){.about{grid-template-columns:1fr}}
+.about-txt{padding:40px;border-right:2px solid var(--bd)}
+@media(max-width:900px){.about-txt{border-right:0;border-bottom:2px solid var(--bd)}}
+.about-txt p{color:var(--dim);margin-bottom:18px}
+.about-txt p:last-child{margin-bottom:0}
+.about-txt b{color:var(--paper);font-weight:700}
+.about-txt em{font-style:normal;color:var(--yellow);font-weight:700}
+.facts{display:flex;flex-direction:column}
+.frow{display:flex;justify-content:space-between;gap:14px;padding:15px 28px;border-bottom:1px solid var(--bd-soft)}
+.frow:last-child{border-bottom:0}
+.fk{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);padding-top:3px}
+.fv{font-size:.9rem;font-weight:600;text-align:right}
+.fv.hl{color:var(--green)}
+
+/* ══════════════════════════════════════════════════════
+   EXPERIENCE — ledger rows
+   ══════════════════════════════════════════════════════ */
+.ledger{border:2px solid var(--bd)}
+.lrow{display:grid;grid-template-columns:190px 1fr;border-bottom:2px solid var(--bd);transition:background .22s}
+.lrow:last-child{border-bottom:0}
+.lrow:hover{background:var(--navy-2)}
+@media(max-width:720px){.lrow{grid-template-columns:1fr}}
+.lwhen{padding:30px 24px;border-right:2px solid var(--bd);display:flex;flex-direction:column;gap:10px}
+@media(max-width:720px){.lwhen{border-right:0;border-bottom:1px solid var(--bd-soft);flex-direction:row;align-items:center;justify-content:space-between;padding:18px 24px}}
+.lwhen time{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.ltag{font-family:var(--mono);font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  padding:4px 9px;width:fit-content}
+.ltag.now{background:var(--yellow);color:var(--navy)}
+.ltag.solo{background:var(--green);color:var(--navy)}
+.ltag.job{background:var(--red);color:#fff}
+.lbody{padding:30px 32px}
+.lbody h3{font-size:1.18rem;font-weight:800;letter-spacing:-.02em;margin-bottom:2px}
+.lbody .co{font-family:var(--mono);font-size:.76rem;letter-spacing:.08em;color:var(--red-2);margin-bottom:14px}
+.lbody .co small{color:var(--faint)}
+.lbody p{color:var(--dim);font-size:.94rem;margin-bottom:13px}
+.lbody ul{list-style:none;display:grid;gap:9px;margin-bottom:16px}
+.lbody li{color:var(--dim);font-size:.92rem;padding-left:20px;position:relative}
+.lbody li::before{content:'■';position:absolute;left:0;top:1px;font-size:.55rem;color:var(--red)}
+.lbody li:nth-child(even)::before{color:var(--yellow)}
+.lbody li:nth-child(3n)::before{color:var(--blue-2)}
+.lbody li:nth-child(4n)::before{color:var(--green)}
+.lbody li b{color:var(--paper);font-weight:700}
+
+/* tags */
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;padding:5px 11px;
+  border:1px solid var(--bd);color:var(--dim);background:var(--navy)}
+.tag.y{border-color:var(--yellow);color:var(--yellow)}
+.tag.r{border-color:var(--red);color:var(--red-2)}
+.tag.b{border-color:var(--blue);color:var(--blue-2)}
+.tag.g{border-color:var(--green);color:var(--green-2)}
+.tag.p{border-color:var(--purple);color:#C9A6F2}
+.tag.o{border-color:var(--orange);color:#FFA35C}
+
+/* ══════════════════════════════════════════════════════
+   WORK — poster grid
+   ══════════════════════════════════════════════════════ */
+.works{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+@media(max-width:800px){.works{grid-template-columns:1fr}}
+.wk{border:2px solid var(--bd);padding:32px;display:flex;flex-direction:column;position:relative;
+  transition:transform .24s,border-color .24s;background:var(--navy)}
+.wk:hover{transform:translate(-4px,-4px);border-color:var(--paper);box-shadow:6px 6px 0 var(--red)}
+.wk.gold:hover{box-shadow:6px 6px 0 var(--yellow)}
+.works .wk:nth-child(3n):hover{box-shadow:6px 6px 0 var(--blue)}
+.works .wk:nth-child(4n):hover{box-shadow:6px 6px 0 var(--green)}
+.wk.span2{grid-column:span 2}
+@media(max-width:800px){.wk.span2{grid-column:span 1}}
+
+.wk.flag{background:var(--red);border-color:var(--red)}
+.wk.flag:hover{border-color:var(--paper);box-shadow:6px 6px 0 var(--yellow)}
+.wk.flag h3,.wk.flag .wnum{color:#fff}
+.wk.flag .meta{color:rgba(255,255,255,.72)}
+.wk.flag p{color:rgba(255,255,255,.88)}
+.wk.flag .tag{border-color:rgba(255,255,255,.4);color:#fff;background:transparent}
+
+.whead{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:10px;flex-wrap:wrap}
+.wk h3{font-size:1.35rem;font-weight:900;letter-spacing:-.025em;text-transform:uppercase;line-height:1.15}
+.wnum{font-family:var(--mono);font-size:.72rem;color:var(--faint);letter-spacing:.14em}
+.wk .meta{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:16px}
+.wk p{color:var(--dim);font-size:.94rem;margin-bottom:16px}
+.wk ul{list-style:none;display:grid;gap:8px;margin-bottom:18px}
+.wk li{color:var(--dim);font-size:.9rem;padding-left:20px;position:relative}
+.wk li::before{content:'■';position:absolute;left:0;top:1px;font-size:.55rem;color:var(--yellow)}
+.wk li:nth-child(even)::before{color:var(--blue-2)}
+.wk li:nth-child(3n)::before{color:var(--green)}
+.wk li b{color:var(--paper);font-weight:700}
+.wk.flag li{color:rgba(255,255,255,.88)}
+.wk.flag li::before{color:var(--yellow)}
+.wk.flag li b{color:#fff}
+.wk .tags{margin-top:auto}
+
+.stamp{font-family:var(--mono);font-size:.64rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  padding:5px 11px;white-space:nowrap}
+.stamp.y{background:var(--yellow);color:var(--navy)}
+.stamp.o{border:2px solid var(--bd);color:var(--dim)}
+.stamp.b{border:2px solid var(--blue);color:var(--blue-2)}
+.stamp.w{background:#fff;color:var(--red)}
+
+/* big 1M number inside flagship */
+.mega{font-size:clamp(3.4rem,8vw,5.4rem);font-weight:900;letter-spacing:-.05em;line-height:1;
+  color:var(--yellow);margin:6px 0 10px}
+
+/* ══════════════════════════════════════════════════════
+   SKILLS — index table
+   ══════════════════════════════════════════════════════ */
+.skills{border:2px solid var(--bd)}
+.skrow{display:grid;grid-template-columns:220px 1fr;border-bottom:2px solid var(--bd)}
+.skrow:last-child{border-bottom:0}
+@media(max-width:680px){.skrow{grid-template-columns:1fr}}
+.skl{padding:20px 24px;border-right:2px solid var(--bd);display:flex;align-items:center;gap:10px;
+  font-weight:800;font-size:.9rem;text-transform:uppercase;letter-spacing:.03em}
+@media(max-width:680px){.skl{border-right:0;padding-bottom:6px}}
+.skl i{width:10px;height:10px;background:var(--red);flex-shrink:0}
+.skrow:nth-child(even) .skl i{background:var(--yellow)}
+.skrow:nth-child(3n) .skl i{background:var(--blue)}
+.skrow:nth-child(4n) .skl i{background:var(--green)}
+.skr{padding:20px 24px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+/* ══════════════════════════════════════════════════════
+   EDUCATION
+   ══════════════════════════════════════════════════════ */
+.edu{display:grid;grid-template-columns:repeat(3,1fr);border:2px solid var(--bd)}
+@media(max-width:800px){.edu{grid-template-columns:1fr}}
+.ecell{padding:30px 26px;border-right:2px solid var(--bd)}
+.ecell:last-child{border-right:0}
+@media(max-width:800px){.ecell{border-right:0;border-bottom:2px solid var(--bd)}.ecell:last-child{border-bottom:0}}
+.ecell .yr{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;color:var(--yellow);margin-bottom:12px}
+.ecell:nth-child(2) .yr{color:var(--blue-2)}
+.ecell:nth-child(3) .yr{color:var(--green)}
+.ecell h4{font-size:1.05rem;font-weight:800;letter-spacing:-.015em;margin-bottom:5px}
+.ecell span{color:var(--faint);font-size:.88rem}
+
+/* ══════════════════════════════════════════════════════
+   CONTACT — yellow poster
+   ══════════════════════════════════════════════════════ */
+.cposter{background:var(--yellow);color:var(--navy);padding:70px 50px;position:relative;overflow:hidden}
+@media(max-width:640px){.cposter{padding:50px 28px}}
+.cposter::before{content:'';position:absolute;top:0;right:0;width:120px;height:120px;background:var(--red)}
+.cposter::after{content:'';position:absolute;top:40px;right:40px;width:120px;height:120px;background:var(--navy)}
+.cposter .csq{position:absolute;top:80px;right:80px;width:120px;height:120px;background:var(--blue)}
+@media(max-width:640px){.cposter::before,.cposter::after{width:70px;height:70px}.cposter::after{top:24px;right:24px}.cposter .csq{width:70px;height:70px;top:48px;right:48px}}
+.cposter .k2{font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.22em;
+  text-transform:uppercase;color:rgba(8,18,38,.65);margin-bottom:16px}
+.cposter h2{font-size:clamp(2rem,5.6vw,3.6rem);font-weight:900;letter-spacing:-.04em;
+  text-transform:uppercase;line-height:1;margin-bottom:16px;max-width:600px}
+.cposter p{color:rgba(8,18,38,.78);max-width:480px;margin-bottom:34px;font-weight:500}
+.cbtns{display:flex;gap:14px;flex-wrap:wrap;position:relative;z-index:1}
+.cbtn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;
+  font-family:var(--mono);font-size:.76rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;transition:.2s}
+.cbtn.solid{background:var(--red);color:#fff}
+.cbtn.solid:hover{background:var(--navy);color:var(--yellow)}
+.cbtn.line{border:2px solid var(--navy);color:var(--navy)}
+.cbtn.line:hover{background:var(--navy);color:var(--yellow)}
+
+footer{border-top:2px solid var(--bd);padding:28px 0;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+footer .sqs{display:flex;gap:6px;align-items:center}
+footer .sqs i{width:10px;height:10px;display:block}
+footer .sqs i:nth-child(1){background:var(--red)}
+footer .sqs i:nth-child(2){background:var(--yellow)}
+footer .sqs i:nth-child(3){background:var(--blue)}
+footer .sqs i:nth-child(4){background:var(--green)}
+footer .sqs i:nth-child(5){background:var(--paper)}
+
+/* ══════════════════════════════════════════════════════
+   REVEAL
+   ══════════════════════════════════════════════════════ */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .65s cubic-bezier(.2,.9,.3,1),transform .65s cubic-bezier(.2,.9,.3,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════ NAV ══════ -->
+<header>
+  <div class="wrap nav">
+    <a href="#hero" class="brand"><span class="bmark">A</span><span>Muhammad&nbsp;Adil</span></a>
+    <button class="navbtn" id="navBtn" aria-label="Menu" aria-expanded="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <nav class="nlinks" id="nlinks">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ══════ HERO ══════ -->
+<section id="hero">
+  <div class="geo circle"></div>
+  <div class="geo sq-y"></div>
+  <div class="geo sq-r"></div>
+  <div class="geo sq-b"></div>
+  <div class="geo sq-g"></div>
+
+  <div class="wrap">
+    <div class="eyebrow-row">
+      <span class="bar"></span>
+      <span class="avail"><span class="dot"></span>Open to opportunities</span>
+    </div>
+
+    <h1 class="hero-name disp">
+      <span class="l1">Muhammad</span>
+      <span class="l2">Adil</span>
+    </h1>
+
+    <div class="hero-sub">
+      <span class="hero-role">Flutter Developer</span>
+      <span class="hero-loc">— Peshawar, Pakistan</span>
+    </div>
+
+    <p class="lede">
+      I build production <b>Android &amp; iOS apps</b> — from architecture and offline
+      storage to monetization and store release. My work is used by
+      <span class="y">over a million people</span> on the Play Store.
+    </p>
+
+    <div class="cta">
+      <a href="#work" class="btn btn-r">View work ↓</a>
+      <a href="#contact" class="btn btn-o">Get in touch</a>
+    </div>
+
+    <div class="mond rv">
+      <div class="mcell red">
+        <div class="num">1M+</div>
+        <div class="cap">Downloads — flagship app</div>
+        <div class="note">Pakistan Weather Forecast 2026, Google Play</div>
+      </div>
+      <div class="mcell yellow">
+        <div class="num">10+</div>
+        <div class="cap">Apps shipped</div>
+      </div>
+      <div class="mcell blue">
+        <div class="num">3</div>
+        <div class="cap">Companies</div>
+      </div>
+      <div class="mcell green">
+        <div class="num">1.5+</div>
+        <div class="cap">Years experience</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="tk">
+      <span>Flutter</span><span>Dart</span><span>Firebase</span><span>BLoC</span><span>GetX</span>
+      <span>Stripe</span><span>AdMob</span><span>Gemini AI</span><span>ML Kit</span><span>RevenueCat</span>
+      <span>Flutter</span><span>Dart</span><span>Firebase</span><span>BLoC</span><span>GetX</span>
+      <span>Stripe</span><span>AdMob</span><span>Gemini AI</span><span>ML Kit</span><span>RevenueCat</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ ABOUT ══════ -->
+<section id="about">
+  <div class="wrap">
+    <div class="rv">
+      <div class="shead"><span class="num">01</span><h2>About</h2><span class="rule"></span></div>
+      <p class="sub">Peshawar-based Flutter developer who likes owning a product all the way to the store.</p>
+    </div>
+
+    <div class="about rv">
+      <div class="about-txt">
+        <p>
+          I'm a <b>Flutter developer</b> who enjoys the unglamorous parts of shipping
+          mobile apps — offline storage, push notifications, in-app purchases, ad
+          monetization, crash reporting and the store-release process — not just the
+          screens users see.
+        </p>
+        <p>
+          Across three companies I've worked on apps in very different domains: weather,
+          education, job search, forex signals, Islamic learning, e-commerce and school
+          management. Most are live on the <b>Play Store</b>, several on the
+          <b>App Store</b>, and one — <em>Pakistan Weather Forecast 2026</em> — has
+          passed <b>1 million downloads</b>.
+        </p>
+        <p>
+          Between roles I invested in <b>self-directed development</b> — deepening my
+          Flutter fundamentals and building my own products end to end. That's where
+          <em>AI Smart Scanner</em> came from: a privacy-first document scanner and PDF
+          suite with on-device OCR and Gemini-powered document understanding, built solo
+          including Cloud Functions, subscriptions and the full Play Console release
+          pipeline.
+        </p>
+        <p>
+          I care about apps that hold up in the real world: a build that survives R8
+          minification, a cold start that doesn't hang without internet, and tests that
+          actually catch regressions.
+        </p>
+      </div>
+      <aside class="facts">
+        <div class="frow"><span class="fk">Name</span><span class="fv">Muhammad Adil</span></div>
+        <div class="frow"><span class="fk">Role</span><span class="fv">Flutter Developer</span></div>
+        <div class="frow"><span class="fk">Location</span><span class="fv">Peshawar, Pakistan</span></div>
+        <div class="frow"><span class="fk">Experience</span><span class="fv">1.5+ years</span></div>
+        <div class="frow"><span class="fk">Education</span><span class="fv">BS Software Engineering</span></div>
+        <div class="frow"><span class="fk">Platforms</span><span class="fv">Android · iOS</span></div>
+        <div class="frow"><span class="fk">Remote</span><span class="fv">Available</span></div>
+        <div class="frow"><span class="fk">Status</span><span class="fv hl">Open to work</span></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ EXPERIENCE ══════ -->
+<section id="experience">
+  <div class="wrap">
+    <div class="rv">
+      <div class="shead"><span class="num">02</span><h2>Experience</h2><span class="rule"></span></div>
+      <p class="sub">Three product companies, plus a stretch of self-directed work building my own apps.</p>
+    </div>
+
+    <div class="ledger rv">
+
+      <div class="lrow">
+        <div class="lwhen"><time>Current</time><span class="ltag now">Now</span></div>
+        <div class="lbody">
+          <h3>Flutter Developer</h3>
+          <div class="co">Last Wave Technology</div>
+          <p>Part of the mobile team, collaborating with other developers on the company's client-facing Flutter products.</p>
+          <ul>
+            <li>Contributed to <b>GemsHarbor</b> — a gemstone marketplace with in-app chat, short-video reels and Stripe payments.</li>
+            <li>Contributed to <b>Mesis</b> — a school &amp; college management system with admin, teacher, student and parent roles.</li>
+            <li>Working inside an established codebase and team conventions, alongside senior developers.</li>
+          </ul>
+          <div class="tags"><span class="tag y">Flutter</span><span class="tag r">Stripe</span><span class="tag b">Real-time chat</span><span class="tag g">Role-based access</span></div>
+        </div>
+      </div>
+
+      <div class="lrow">
+        <div class="lwhen"><time>Oct 2024 — Apr 2026</time><span class="ltag solo">Self-directed</span></div>
+        <div class="lbody">
+          <h3>Independent Developer</h3>
+          <div class="co">Personal products &amp; skill development</div>
+          <p>Took focused time to go deeper than day-to-day feature work — learning modern Flutter architecture properly and building my own products end to end.</p>
+          <ul>
+            <li>Built <b>AI Smart Scanner</b> solo — a document scanner &amp; PDF suite with on-device OCR, Gemini AI, subscriptions and a full store-release pipeline.</li>
+            <li>Moved from GetX to <b>BLoC</b> and a feature-first architecture; learned Drift, isolates and integration testing.</li>
+            <li>Learned the full release side: Play Console, App Signing, R8, App Check, Data Safety and store policy compliance.</li>
+          </ul>
+          <div class="tags"><span class="tag y">BLoC</span><span class="tag">Drift</span><span class="tag o">Firebase</span><span class="tag p">Gemini</span><span class="tag">RevenueCat</span><span class="tag g">Play Console</span></div>
+        </div>
+      </div>
+
+      <div class="lrow">
+        <div class="lwhen"><time>May — Oct 2024</time><span class="ltag job">Job</span></div>
+        <div class="lbody">
+          <h3>Flutter Developer</h3>
+          <div class="co">Tera Mob Technologies</div>
+          <p>Built and shipped consumer apps end to end, with a heavy focus on ad monetization, in-app purchases and third-party integrations.</p>
+          <ul>
+            <li><b>Pakistan Weather Forecast 2026</b> — city-level weather app, now past <b>1M+ downloads</b>.</li>
+            <li><b>Daily English Grammar Test</b> — English learning app with quiz modes.</li>
+            <li><b>Vietnam Weather Forecast</b> — weather app for the Vietnamese market.</li>
+            <li><b>Noorani Qaida</b> — Islamic learning app for kids with word-level audio playback.</li>
+          </ul>
+          <div class="tags"><span class="tag">GetX</span><span class="tag g">Hive</span><span class="tag">SQL</span><span class="tag r">AdMob</span><span class="tag">In-App Purchase</span><span class="tag b">OneSignal</span><span class="tag">Crashlytics</span></div>
+        </div>
+      </div>
+
+      <div class="lrow">
+        <div class="lwhen"><time>Oct 2023 — Apr 2024</time><span class="ltag job">Job</span></div>
+        <div class="lbody">
+          <h3>Flutter Developer</h3>
+          <div class="co">Infoline Digital Solutions <small>· now Spark Zone Technologies</small></div>
+          <p>My first professional Flutter role — where I learned to ship real products to real users.</p>
+          <ul>
+            <li><b>Jobs in Canada</b> — job discovery app for the Canadian market, with push notifications and Facebook Ads Manager integration.</li>
+            <li><b>Infoline Signals</b> — a forex trading signals app.</li>
+          </ul>
+          <div class="tags"><span class="tag">GetX</span><span class="tag o">Firebase</span><span class="tag b">Facebook Ads</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════ WORK ══════ -->
+<section id="work">
+  <div class="wrap">
+    <div class="rv">
+      <div class="shead"><span class="num">03</span><h2>Selected Work</h2><span class="rule"></span></div>
+      <p class="sub">Apps I've built and shipped — at work and on my own.</p>
+    </div>
+
+    <div class="works">
+
+      <article class="wk flag span2 rv">
+        <div class="whead">
+          <div>
+            <div class="wnum">W-01 · Flagship</div>
+            <h3>Pakistan Weather Forecast 2026</h3>
+          </div>
+          <span class="stamp w">Google Play</span>
+        </div>
+        <div class="mega">1M+</div>
+        <div class="meta">downloads · Tera Mob Technologies</div>
+        <p>
+          A city-level weather forecasting app for Pakistan and my most widely used work.
+          Built to stay fast and readable on low-end devices and patchy connections, with
+          ad monetization tuned so it never gets in the way of checking the forecast.
+        </p>
+        <div class="tags"><span class="tag">Flutter</span><span class="tag">GetX</span><span class="tag">REST APIs</span><span class="tag">Hive</span><span class="tag">AdMob</span></div>
+      </article>
+
+      <article class="wk gold rv">
+        <div class="whead">
+          <div>
+            <div class="wnum">W-02 · Solo build</div>
+            <h3>AI Smart Scanner</h3>
+          </div>
+          <span class="stamp y">Launching&nbsp;soon</span>
+        </div>
+        <div class="meta">Personal product</div>
+        <p>A privacy-first document scanner and PDF suite for Android — on-device OCR plus Gemini to summarize, classify and answer questions about documents.</p>
+        <ul>
+          <li>Full PDF toolkit — merge, compress, split, sign, annotate</li>
+          <li>Encrypted Secure Folder with biometric unlock</li>
+          <li>RevenueCat subscriptions + complete AdMob layer</li>
+          <li>Firebase Auth, Cloud Functions, App Check, Remote Config</li>
+        </ul>
+        <div class="tags"><span class="tag y">Flutter</span><span class="tag">BLoC</span><span class="tag">Drift</span><span class="tag p">Gemini</span><span class="tag b">ML Kit</span></div>
+      </article>
+
+      <article class="wk rv">
+        <div class="whead">
+          <div>
+            <div class="wnum">W-03 · Team</div>
+            <h3>GemsHarbor</h3>
+          </div>
+          <span class="stamp o">Team project</span>
+        </div>
+        <div class="meta">Last Wave Technology</div>
+        <p>A marketplace for buying and selling gemstones — one of the company's largest products. I contributed as part of the mobile team.</p>
+        <ul>
+          <li>Buyer/seller marketplace with listings and orders</li>
+          <li>In-app <b>real-time chat</b> between buyers and sellers</li>
+          <li>Short-video <b>reels</b> feed for showcasing stones</li>
+          <li><b>Stripe</b> payment integration</li>
+        </ul>
+        <div class="tags"><span class="tag">Flutter</span><span class="tag r">Stripe</span><span class="tag b">Chat</span><span class="tag p">Video</span></div>
+      </article>
+
+      <article class="wk rv">
+        <div class="whead">
+          <div>
+            <div class="wnum">W-04 · Team</div>
+            <h3>Mesis</h3>
+          </div>
+          <span class="stamp o">Team project</span>
+        </div>
+        <div class="meta">Last Wave Technology</div>
+        <p>A complete management system for schools, colleges and institutes — built around four distinct user roles, each with its own permissions and views.</p>
+        <ul>
+          <li><b>Admin</b> — institute-wide management</li>
+          <li><b>Teacher</b> — classes, attendance, results</li>
+          <li><b>Student</b> — schedule, results, materials</li>
+          <li><b>Parent</b> — progress and attendance visibility</li>
+        </ul>
+        <div class="tags"><span class="tag">Flutter</span><span class="tag g">Role-based access</span><span class="tag b">REST APIs</span></div>
+      </article>
+
+      <article class="wk rv">
+        <div class="whead">
+          <div>
+            <div class="wnum">W-05</div>
+            <h3>Daily English Grammar Test</h3>
+          </div>
+          <span class="stamp b">Play Store</span>
+        </div>
+        <div class="meta">Tera Mob Technologies</div>
+        <p>An English learning app built around daily grammar quizzes, with progress tracking and offline question banks.</p>
+        <div class="tags"><span class="tag">Flutter</span><span class="tag">GetX</span><span class="tag g">Hive</span><span class="tag r">AdMob</span></div>
+      </article>
+
+      <article class="wk rv">
+        <div class="whead">
+          <div>
+            <div class="wnum">W-06</div>
+            <h3>Noorani Qaida</h3>
+          </div>
+          <span class="stamp b">Play Store</span>
+        </div>
+        <div class="meta">Tera Mob Technologies</div>
+        <p>An Islamic learning app for children, with word-level audio playback to help with correct pronunciation.</p>
+        <div class="tags"><span class="tag">Flutter</span><span class="tag">GetX</span><span class="tag p">Audio</span></div>
+      </article>
+
+      <article class="wk rv">
+        <div class="whead">
+          <div>
+            <div class="wnum">W-07</div>
+            <h3>Jobs in Canada</h3>
+          </div>
+          <span class="stamp b">Play Store</span>
+        </div>
+        <div class="meta">Infoline Digital Solutions</div>
+        <p>A job discovery app for the Canadian market, with push notifications for new listings and Facebook Ads Manager integration for growth.</p>
+        <div class="tags"><span class="tag">Flutter</span><span class="tag">GetX</span><span class="tag o">Firebase</span></div>
+      </article>
+
+      <article class="wk rv">
+        <div class="whead">
+          <div>
+            <div class="wnum">W-08</div>
+            <h3>Vietnam Weather Forecast</h3>
+          </div>
+          <span class="stamp b">Play Store</span>
+        </div>
+        <div class="meta">Tera Mob Technologies</div>
+        <p>A weather forecasting app built for the Vietnamese market, sharing the core engine with the Pakistan edition.</p>
+        <div class="tags"><span class="tag">Flutter</span><span class="tag">GetX</span><span class="tag b">REST APIs</span></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════ SKILLS ══════ -->
+<section id="skills">
+  <div class="wrap">
+    <div class="rv">
+      <div class="shead"><span class="num">04</span><h2>Skills</h2><span class="rule"></span></div>
+      <p class="sub">The stack I use to design, build, ship and maintain mobile applications.</p>
+    </div>
+
+    <div class="skills rv">
+      <div class="skrow"><div class="skl"><i></i>Mobile</div>
+        <div class="skr"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Android</span><span class="tag">iOS</span><span class="tag">Material 3</span></div></div>
+      <div class="skrow"><div class="skl"><i></i>Architecture</div>
+        <div class="skr"><span class="tag">BLoC / Cubit</span><span class="tag">GetX</span><span class="tag">Provider</span><span class="tag">go_router</span><span class="tag">Isolates</span></div></div>
+      <div class="skrow"><div class="skl"><i></i>Data</div>
+        <div class="skr"><span class="tag">SQL / SQLite</span><span class="tag">Drift</span><span class="tag">Hive</span><span class="tag">SharedPreferences</span></div></div>
+      <div class="skrow"><div class="skl"><i></i>Backend</div>
+        <div class="skr"><span class="tag">Firebase</span><span class="tag">Cloud Functions</span><span class="tag">Firestore</span><span class="tag">REST APIs</span><span class="tag">Crashlytics</span></div></div>
+      <div class="skrow"><div class="skl"><i></i>Notifications</div>
+        <div class="skr"><span class="tag">Firebase FCM</span><span class="tag">OneSignal</span><span class="tag">Remote Config</span></div></div>
+      <div class="skrow"><div class="skl"><i></i>Payments &amp; Ads</div>
+        <div class="skr"><span class="tag">Stripe</span><span class="tag">Google AdMob</span><span class="tag">Facebook Ads</span><span class="tag">In-App Purchase</span><span class="tag">RevenueCat</span></div></div>
+      <div class="skrow"><div class="skl"><i></i>AI &amp; ML</div>
+        <div class="skr"><span class="tag">Google Gemini</span><span class="tag">ML Kit OCR</span><span class="tag">On-device ML</span></div></div>
+      <div class="skrow"><div class="skl"><i></i>Release</div>
+        <div class="skr"><span class="tag">Play Console</span><span class="tag">App Store Connect</span><span class="tag">App Signing</span><span class="tag">R8</span><span class="tag">Git</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ EDUCATION ══════ -->
+<section id="education">
+  <div class="wrap">
+    <div class="rv">
+      <div class="shead"><span class="num">05</span><h2>Education</h2><span class="rule"></span></div>
+    </div>
+    <div class="edu rv">
+      <div class="ecell"><div class="yr">2019 — 2023</div><h4>BS Software Engineering</h4><span>Abasyn University, Peshawar</span></div>
+      <div class="ecell"><div class="yr">2018 — 2019</div><h4>Diploma in IT</h4><span>Micro Computer English Language Center</span></div>
+      <div class="ecell"><div class="yr">2017 — 2019</div><h4>FSc Pre-Engineering</h4><span>Khyber Model College, Peshawar</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ CONTACT ══════ -->
+<section id="contact">
+  <div class="wrap">
+    <div class="cposter rv">
+      <i class="csq" aria-hidden="true"></i>
+      <div class="k2">06 — Contact</div>
+      <h2>Let's build something together</h2>
+      <p>Have a project in mind, or a role you think I'd fit? I'd love to hear about it.</p>
+      <div class="cbtns">
+        <a class="cbtn solid" href="mailto:adil.dev.tech@gmail.com">Email me</a>
+        <a class="cbtn line" href="https://www.linkedin.com/in/adil-afridi-bdr313" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="cbtn line" href="https://github.com/AKAfridi" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+
+    <footer>
+      <span>© <span id="yr">2026</span> Muhammad Adil</span>
+      <span class="sqs"><i></i><i></i><i></i><i></i><i></i></span>
+      <span>Plain HTML &amp; CSS — no frameworks</span>
+    </footer>
+  </div>
+</section>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* mobile menu */
+const btn = document.getElementById('navBtn'), links = document.getElementById('nlinks');
+btn.addEventListener('click', () => {
+  const o = links.classList.toggle('open');
+  btn.setAttribute('aria-expanded', String(o));
+});
+links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  links.classList.remove('open'); btn.setAttribute('aria-expanded','false');
+}));
+
+/* reveal */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+}), {threshold:.06, rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+/* nav spy */
+const navA = [...document.querySelectorAll('.nlinks a')];
+const spy = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) navA.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+}), {rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('section[id]').forEach(s => spy.observe(s));
+</script>
+
+</body>
+</html>
