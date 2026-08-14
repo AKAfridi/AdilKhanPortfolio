@@ -515,6 +515,52 @@ section{padding:100px 0}
 .feature-mega .m-sub{display:block;font-size:.28em;font-weight:600;color:rgba(255,255,255,.7);letter-spacing:.06em;margin-top:8px;-webkit-text-fill-color:rgba(255,255,255,.7)}
 .feature-meta{font-family:var(--mono);font-size:.72rem;color:rgba(255,255,255,.5);text-align:center;margin-top:12px;letter-spacing:.05em}
 
+/* Flagship banner */
+.feature-banner{
+  position:relative;z-index:1;border-radius:var(--radius);overflow:hidden;
+  border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 24px 60px rgba(0,0,0,.4);
+  transition:transform .4s cubic-bezier(.2,.9,.3,1)
+}
+.feature:hover .feature-banner{transform:translateY(-4px) scale(1.015)}
+.feature-banner img{width:100%;height:auto;display:block;aspect-ratio:4/3;object-fit:cover}
+
+/* Story card banners */
+.story-banner{
+  margin:-26px -26px 18px;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#E2E8F0,#F1F5F9);
+  border-bottom:1px solid var(--line)
+}
+.story-banner img{
+  width:100%;height:auto;display:block;aspect-ratio:4/3;object-fit:cover;
+  transition:transform .5s cubic-bezier(.2,.9,.3,1)
+}
+.story:hover .story-banner img{transform:scale(1.04)}
+.story-banner::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,transparent 70%,rgba(15,23,42,.08))
+}
+@media(max-width:600px){.story-banner{margin:-26px -26px 16px}}
+
+/* Gradient placeholder banner (projects without a screenshot banner) */
+.story-banner.ph{aspect-ratio:4/3;display:grid;place-items:center;position:relative}
+.story-banner.ph.g-green{background:linear-gradient(135deg,#065F46 0%,#047857 55%,#0F766E 100%)}
+.story-banner.ph.g-cyan{background:linear-gradient(135deg,#0C4A6E 0%,#0369A1 55%,#0891B2 100%)}
+.story-banner.ph::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 78% 22%,rgba(255,255,255,.22),transparent 55%)
+}
+.story-banner.ph .ph-in{position:relative;z-index:1;text-align:center;padding:0 22px}
+.story-banner.ph .ph-icon{font-size:2.6rem;line-height:1;display:block;margin-bottom:12px}
+.story-banner.ph .ph-name{
+  color:#fff;font-size:1.25rem;font-weight:800;letter-spacing:-.02em;line-height:1.2;display:block
+}
+.story-banner.ph .ph-sub{
+  display:block;margin-top:8px;font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;
+  text-transform:uppercase;color:rgba(255,255,255,.7)
+}
+.story-banner.ph .ph-rule{display:block;width:44px;height:3px;border-radius:2px;background:rgba(255,255,255,.55);margin:14px auto 0}
+
 .stories{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 @media(max-width:900px){.stories{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.stories{grid-template-columns:1fr}}
@@ -544,7 +590,11 @@ section{padding:100px 0}
 .story-metrics .m-n{font-size:.88rem;font-weight:800;color:var(--ink)}
 .story-metrics .m-l{font-family:var(--mono);font-size:.62rem;color:var(--faint);margin-left:4px;letter-spacing:.05em}
 .story .tags{margin-bottom:14px}
-.wlinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+/* margin-top:auto only resolves inside a flex column (.story); elsewhere it
+   collapses to 0 and the buttons touch the tags — so set a real fallback. */
+.wlinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.story .wlinks{margin-top:auto}
+.feature .tags{margin-bottom:4px}
 .wlink{
   display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:100px;
   background:var(--card-2);border:1px solid var(--line);
@@ -716,11 +766,11 @@ footer .socials svg{width:15px;height:15px}
     <div class="nav">
       <a href="#hero" class="brand"><span class="bmark">A</span><span>Adil</span></a>
       <nav class="nlinks" id="nlinks">
+        <a href="#work">Work</a>
         <a href="#about">About</a>
         <a href="#services">Services</a>
         <a href="#process">Process</a>
         <a href="#experience">Experience</a>
-        <a href="#work">Work</a>
         <a href="#skills">Skills</a>
         <a href="#testimonials">Reviews</a>
         <a href="#faq">FAQ</a>
@@ -813,11 +863,141 @@ footer .socials svg{width:15px;height:15px}
   </div>
 </section>
 
+<!-- ══════ WORK ══════ -->
+<section id="work">
+  <div class="wrap">
+    <div class="section-head rv">
+      <div class="section-kicker"><span class="kd"></span>01 · Case Studies</div>
+      <h2 class="section-title">Apps I've built &amp; <span class="g-t">shipped</span>.</h2>
+      <p class="section-sub">Real numbers from production. Every project links to the live app.</p>
+    </div>
+
+    <article class="feature rv">
+      <div class="feature-left">
+        <div class="feature-badge">✨ Flagship · Cover story</div>
+        <h3>Pakistan Weather Forecast 2026</h3>
+        <p class="lede">A city-level weather app for Pakistan and my most widely used work. Built to stay fast on low-end devices and patchy connections, with ad monetization tuned so it never gets in the way of the forecast.</p>
+        <div class="feature-metrics">
+          <div class="m"><div class="m-n">1M+</div><div class="m-l">Downloads</div></div>
+          <div class="m"><div class="m-n">4.1★</div><div class="m-l">4.28K reviews</div></div>
+          <div class="m"><div class="m-n">PK · VN</div><div class="m-l">Markets</div></div>
+        </div>
+        <div class="tags"><span class="tag">Flutter</span><span class="tag">GetX</span><span class="tag">REST APIs</span><span class="tag">Hive</span><span class="tag">AdMob</span></div>
+        <div class="wlinks">
+          <a class="wlink" href="https://play.google.com/store/search?q=Pakistan%20weather%20forecast&c=apps&hl=en" target="_blank" rel="noopener">Play Store <span class="arr">→</span></a>
+          <a class="wlink" href="https://apps.apple.com/pk/app/daily-pakistan-weather/id6590625811" target="_blank" rel="noopener">App Store <span class="arr">→</span></a>
+        </div>
+      </div>
+      <div>
+        <div class="feature-banner">
+          <img src="banners/pakistan-weather.jpg" alt="Pakistan Weather Forecast — 1,000,000+ downloads on Google Play, 4.1★ from 4,280 reviews" loading="lazy" decoding="async">
+        </div>
+        <div class="feature-meta">Tera Mob · Google Play</div>
+      </div>
+    </article>
+
+    <div class="stories rv">
+
+      <article class="story c-p">
+        <div class="story-banner"><img src="banners/ai-smart-scanner.jpg" alt="AI Smart Scanner — on-device OCR, Gemini document AI and PDF suite screens" loading="lazy" decoding="async"></div>
+        <div class="story-num">02 · Solo build</div>
+        <h3>AI Smart Scanner</h3>
+        <div class="meta">Personal product</div>
+        <p>Privacy-first document scanner + PDF suite for Android — on-device OCR plus Gemini for classify &amp; Q&amp;A.</p>
+        <div class="story-metrics">
+          <span><span class="m-n">Solo</span><span class="m-l">built</span></span>
+          <span><span class="m-n">On-device</span><span class="m-l">OCR</span></span>
+        </div>
+        <div class="tags"><span class="tag purple">Flutter</span><span class="tag">BLoC</span><span class="tag purple">Gemini</span><span class="tag blue">ML Kit</span></div>
+        <div class="wlinks"><a class="wlink" href="https://play.google.com/store/apps/details?id=com.mafcoders.smartscanai&hl=en" target="_blank" rel="noopener">Play Store <span class="arr">→</span></a></div>
+      </article>
+
+      <article class="story c-b">
+        <div class="story-banner"><img src="banners/gemsharbor.jpg" alt="GemsHarbor — multi-store gemstone marketplace with cart and Stripe checkout screens" loading="lazy" decoding="async"></div>
+        <div class="story-num">03 · Team</div>
+        <h3>GemsHarbor</h3>
+        <div class="meta">Last Wave Technology</div>
+        <p>A marketplace for buying and selling gemstones — one of the company's largest products.</p>
+        <div class="story-metrics">
+          <span><span class="m-n">Mux</span><span class="m-l">video reels</span></span>
+          <span><span class="m-n">Stripe</span><span class="m-l">payments</span></span>
+        </div>
+        <div class="tags"><span class="tag blue">Flutter</span><span class="tag pink">Stripe</span><span class="tag">Chat</span><span class="tag amber">Mux Video</span></div>
+        <div class="wlinks">
+          <a class="wlink" href="https://play.google.com/store/apps/details?id=com.gemsharbor.app&hl=en" target="_blank" rel="noopener">Play Store <span class="arr">→</span></a>
+          <a class="wlink" href="https://apps.apple.com/pk/iphone/search?term=gemsharbor" target="_blank" rel="noopener">App Store <span class="arr">→</span></a>
+        </div>
+      </article>
+
+      <article class="story c-o">
+        <div class="story-banner"><img src="banners/mesis.jpg" alt="Mesis — school management app with homework, classes and four user roles" loading="lazy" decoding="async"></div>
+        <div class="story-num">04 · Team</div>
+        <h3>Mesis</h3>
+        <div class="meta">Last Wave Technology</div>
+        <p>A complete school management system built around four distinct user roles: admin, teacher, student and parent.</p>
+        <div class="story-metrics">
+          <span><span class="m-n">4</span><span class="m-l">user roles</span></span>
+          <span><span class="m-n">REST</span><span class="m-l">API-driven</span></span>
+        </div>
+        <div class="tags"><span class="tag orange">Flutter</span><span class="tag green">Role-based</span><span class="tag">REST APIs</span></div>
+        <div class="wlinks"><a class="wlink" href="https://play.google.com/store/apps/details?id=pk.mesis.mobile&hl=en" target="_blank" rel="noopener">Play Store <span class="arr">→</span></a></div>
+      </article>
+
+      <article class="story c-pk">
+        <div class="story-banner"><img src="banners/english-grammar-test.jpg" alt="English Grammar Test — offline quiz app with lessons, exercises and results screens" loading="lazy" decoding="async"></div>
+        <div class="story-num">05</div>
+        <h3>Daily English Grammar Test</h3>
+        <div class="meta">Tera Mob Technologies</div>
+        <p>English learning app built around daily grammar quizzes with progress tracking and offline question banks.</p>
+        <div class="tags"><span class="tag pink">Flutter</span><span class="tag">GetX</span><span class="tag green">Hive</span></div>
+        <div class="wlinks"><a class="wlink" href="https://play.google.com/store/apps/details?id=com.englishgrammar.grammar.test.learnenglishapp&hl=en" target="_blank" rel="noopener">Play Store <span class="arr">→</span></a></div>
+      </article>
+
+      <article class="story c-g">
+        <div class="story-banner ph g-green" aria-hidden="true">
+          <span class="ph-in">
+            <span class="ph-icon">📖</span>
+            <span class="ph-name">Noorani Qaida</span>
+            <span class="ph-sub">Word-level audio · Flutter</span>
+            <span class="ph-rule"></span>
+          </span>
+        </div>
+        <div class="story-num">06</div>
+        <h3>Noorani Qaida</h3>
+        <div class="meta">Tera Mob Technologies</div>
+        <p>Islamic learning app for children with word-level audio playback to help with correct pronunciation.</p>
+        <div class="tags"><span class="tag green">Flutter</span><span class="tag">GetX</span><span class="tag purple">Audio</span></div>
+      </article>
+
+      <article class="story c-t">
+        <div class="story-banner ph g-cyan" aria-hidden="true">
+          <span class="ph-in">
+            <span class="ph-icon">🌤️</span>
+            <span class="ph-name">Vietnam Weather</span>
+            <span class="ph-sub">Same engine as PK edition</span>
+            <span class="ph-rule"></span>
+          </span>
+        </div>
+        <div class="story-num">07</div>
+        <h3>Vietnam Weather Forecast</h3>
+        <div class="meta">Tera Mob Technologies</div>
+        <p>Weather forecasting app for the Vietnamese market, sharing the core engine with the Pakistan edition.</p>
+        <div class="tags"><span class="tag cyan">Flutter</span><span class="tag">GetX</span><span class="tag blue">REST APIs</span></div>
+        <div class="wlinks">
+          <a class="wlink" href="https://play.google.com/store/apps/details?id=com.vietnamweatherforecast.latestweather&hl=en" target="_blank" rel="noopener">Play Store <span class="arr">→</span></a>
+          <a class="wlink" href="https://apps.apple.com/pk/app/vietnam-weather-forecast/id6673897388" target="_blank" rel="noopener">App Store <span class="arr">→</span></a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
 <!-- ══════ ABOUT ══════ -->
 <section id="about">
   <div class="wrap">
     <div class="section-head rv">
-      <div class="section-kicker"><span class="kd"></span>01 · About</div>
+      <div class="section-kicker"><span class="kd"></span>02 · About</div>
       <h2 class="section-title">A short <span class="g-b">introduction</span>.</h2>
       <p class="section-sub">Peshawar-based Flutter developer who likes owning a product all the way to the store.</p>
     </div>
@@ -848,7 +1028,7 @@ footer .socials svg{width:15px;height:15px}
 <section id="services">
   <div class="wrap">
     <div class="section-head rv">
-      <div class="section-kicker"><span class="kd"></span>02 · Services</div>
+      <div class="section-kicker"><span class="kd"></span>03 · Services</div>
       <h2 class="section-title">What I <span class="g-p">build</span> for you.</h2>
       <p class="section-sub">Clear packages with scoped deliverables. Fixed-price or hourly — whatever fits your project.</p>
     </div>
@@ -906,7 +1086,7 @@ footer .socials svg{width:15px;height:15px}
 <section id="process">
   <div class="wrap">
     <div class="section-head rv">
-      <div class="section-kicker"><span class="kd"></span>03 · Process</div>
+      <div class="section-kicker"><span class="kd"></span>04 · Process</div>
       <h2 class="section-title">Five simple <span class="g-o">steps</span>.</h2>
       <p class="section-sub">Every project follows the same rhythm — no surprises for me, no surprises for you.</p>
     </div>
@@ -925,7 +1105,7 @@ footer .socials svg{width:15px;height:15px}
 <section id="experience">
   <div class="wrap">
     <div class="section-head rv">
-      <div class="section-kicker"><span class="kd"></span>04 · Experience</div>
+      <div class="section-kicker"><span class="kd"></span>05 · Experience</div>
       <h2 class="section-title">My <span class="g-pk">journey</span> so far.</h2>
       <p class="section-sub">Four chapters — three product companies and now full-time freelance.</p>
     </div>
@@ -993,114 +1173,6 @@ footer .socials svg{width:15px;height:15px}
         </ul>
         <div class="tags"><span class="tag">GetX</span><span class="tag">Firebase</span><span class="tag blue">Facebook Ads</span></div>
       </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ══════ WORK ══════ -->
-<section id="work">
-  <div class="wrap">
-    <div class="section-head rv">
-      <div class="section-kicker"><span class="kd"></span>05 · Case Studies</div>
-      <h2 class="section-title">Apps I've built &amp; <span class="g-t">shipped</span>.</h2>
-      <p class="section-sub">Real numbers from production. Every project links to the live app.</p>
-    </div>
-
-    <article class="feature rv">
-      <div class="feature-left">
-        <div class="feature-badge">✨ Flagship · Cover story</div>
-        <h3>Pakistan Weather Forecast 2026</h3>
-        <p class="lede">A city-level weather app for Pakistan and my most widely used work. Built to stay fast on low-end devices and patchy connections, with ad monetization tuned so it never gets in the way of the forecast.</p>
-        <div class="feature-metrics">
-          <div class="m"><div class="m-n">1M+</div><div class="m-l">Downloads</div></div>
-          <div class="m"><div class="m-n">4.3★</div><div class="m-l">Play Store rating</div></div>
-          <div class="m"><div class="m-n">PK · VN</div><div class="m-l">Markets</div></div>
-        </div>
-        <div class="tags"><span class="tag">Flutter</span><span class="tag">GetX</span><span class="tag">REST APIs</span><span class="tag">Hive</span><span class="tag">AdMob</span></div>
-        <div class="wlinks">
-          <a class="wlink" href="https://play.google.com/store/search?q=Pakistan%20weather%20forecast&c=apps&hl=en" target="_blank" rel="noopener">Play Store <span class="arr">→</span></a>
-          <a class="wlink" href="https://apps.apple.com/pk/app/daily-pakistan-weather/id6590625811" target="_blank" rel="noopener">App Store <span class="arr">→</span></a>
-        </div>
-      </div>
-      <div>
-        <div class="feature-mega">1M+<span class="m-sub">DOWNLOADS</span></div>
-        <div class="feature-meta">Tera Mob · Google Play</div>
-      </div>
-    </article>
-
-    <div class="stories rv">
-
-      <article class="story c-p">
-        <div class="story-num">02 · Solo build</div>
-        <h3>AI Smart Scanner</h3>
-        <div class="meta">Personal product</div>
-        <p>Privacy-first document scanner + PDF suite for Android — on-device OCR plus Gemini for classify &amp; Q&amp;A.</p>
-        <div class="story-metrics">
-          <span><span class="m-n">Solo</span><span class="m-l">built</span></span>
-          <span><span class="m-n">On-device</span><span class="m-l">OCR</span></span>
-        </div>
-        <div class="tags"><span class="tag purple">Flutter</span><span class="tag">BLoC</span><span class="tag purple">Gemini</span><span class="tag blue">ML Kit</span></div>
-        <div class="wlinks"><a class="wlink" href="https://play.google.com/store/apps/details?id=com.mafcoders.smartscanai&hl=en" target="_blank" rel="noopener">Play Store <span class="arr">→</span></a></div>
-      </article>
-
-      <article class="story c-b">
-        <div class="story-num">03 · Team</div>
-        <h3>GemsHarbor</h3>
-        <div class="meta">Last Wave Technology</div>
-        <p>A marketplace for buying and selling gemstones — one of the company's largest products.</p>
-        <div class="story-metrics">
-          <span><span class="m-n">Mux</span><span class="m-l">video reels</span></span>
-          <span><span class="m-n">Stripe</span><span class="m-l">payments</span></span>
-        </div>
-        <div class="tags"><span class="tag blue">Flutter</span><span class="tag pink">Stripe</span><span class="tag">Chat</span><span class="tag amber">Mux Video</span></div>
-        <div class="wlinks">
-          <a class="wlink" href="https://play.google.com/store/apps/details?id=com.gemsharbor.app&hl=en" target="_blank" rel="noopener">Play Store <span class="arr">→</span></a>
-          <a class="wlink" href="https://apps.apple.com/pk/iphone/search?term=gemsharbor" target="_blank" rel="noopener">App Store <span class="arr">→</span></a>
-        </div>
-      </article>
-
-      <article class="story c-o">
-        <div class="story-num">04 · Team</div>
-        <h3>Mesis</h3>
-        <div class="meta">Last Wave Technology</div>
-        <p>A complete school management system built around four distinct user roles: admin, teacher, student and parent.</p>
-        <div class="story-metrics">
-          <span><span class="m-n">4</span><span class="m-l">user roles</span></span>
-          <span><span class="m-n">REST</span><span class="m-l">API-driven</span></span>
-        </div>
-        <div class="tags"><span class="tag orange">Flutter</span><span class="tag green">Role-based</span><span class="tag">REST APIs</span></div>
-        <div class="wlinks"><a class="wlink" href="https://play.google.com/store/apps/details?id=pk.mesis.mobile&hl=en" target="_blank" rel="noopener">Play Store <span class="arr">→</span></a></div>
-      </article>
-
-      <article class="story c-pk">
-        <div class="story-num">05</div>
-        <h3>Daily English Grammar Test</h3>
-        <div class="meta">Tera Mob Technologies</div>
-        <p>English learning app built around daily grammar quizzes with progress tracking and offline question banks.</p>
-        <div class="tags"><span class="tag pink">Flutter</span><span class="tag">GetX</span><span class="tag green">Hive</span></div>
-        <div class="wlinks"><a class="wlink" href="https://play.google.com/store/apps/details?id=com.englishgrammar.grammar.test.learnenglishapp&hl=en" target="_blank" rel="noopener">Play Store <span class="arr">→</span></a></div>
-      </article>
-
-      <article class="story c-g">
-        <div class="story-num">06</div>
-        <h3>Noorani Qaida</h3>
-        <div class="meta">Tera Mob Technologies</div>
-        <p>Islamic learning app for children with word-level audio playback to help with correct pronunciation.</p>
-        <div class="tags"><span class="tag green">Flutter</span><span class="tag">GetX</span><span class="tag purple">Audio</span></div>
-      </article>
-
-      <article class="story c-t">
-        <div class="story-num">07</div>
-        <h3>Vietnam Weather Forecast</h3>
-        <div class="meta">Tera Mob Technologies</div>
-        <p>Weather forecasting app for the Vietnamese market, sharing the core engine with the Pakistan edition.</p>
-        <div class="tags"><span class="tag cyan">Flutter</span><span class="tag">GetX</span><span class="tag blue">REST APIs</span></div>
-        <div class="wlinks">
-          <a class="wlink" href="https://play.google.com/store/apps/details?id=com.vietnamweatherforecast.latestweather&hl=en" target="_blank" rel="noopener">Play Store <span class="arr">→</span></a>
-          <a class="wlink" href="https://apps.apple.com/pk/app/vietnam-weather-forecast/id6673897388" target="_blank" rel="noopener">App Store <span class="arr">→</span></a>
-        </div>
-      </article>
 
     </div>
   </div>
